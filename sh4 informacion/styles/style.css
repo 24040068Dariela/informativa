@@ -1,0 +1,195 @@
+/* Paleta: morado oscuro + tonos pasteles
+   Variables y estilos base para index.html
+*/
+:root {
+    --purple-900: #2a0a3a; /* morado muy oscuro */
+    --purple-700: #4b1a6b; /* morado profundo */
+    --lavender-300: #cdb7ff; /* lavanda pastel */
+    --mint-200: #c8fff0; /* menta pastel */
+    --peach-100: #ffd6c9; /* durazno pastel */
+    --bg-100: #f7f5ff; /* fondo suave */
+    --card-bg: rgba(255,255,255,0.85);
+    --text-dark: #1f1b2e;
+    --muted: #6b5f78;
+    --glass: rgba(255,255,255,0.12);
+}
+
+/* Reset ligero */
+* { box-sizing: border-box; }
+html,body{ height:100%; }
+body{
+    margin:0;
+    font-family: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(77,26,107,0.12), transparent 8%),
+                linear-gradient(180deg, var(--bg-100) 0%, #fff 100%);
+    color: var(--text-dark);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:2rem;
+    display:flex;
+    flex-direction:column;
+    gap:1.5rem;
+}
+
+/* Header */
+.header{
+    background: linear-gradient(90deg, var(--purple-900), var(--purple-700));
+    color: #fff;
+    padding:1rem 1.25rem;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    gap:1rem;
+    box-shadow: 0 6px 18px rgba(41,12,68,0.18);
+}
+.header .logo img{
+    width:56px;
+    height:56px;
+    object-fit:cover;
+    border-radius:10px;
+    background:var(--lavender-300);
+    padding:6px;
+    border: 2px solid rgba(255,255,255,0.12);
+}
+.header p{ margin:0; font-weight:600; font-size:1rem; opacity:0.95 }
+
+/* Layout common cards */
+.principal, .secundario{
+    max-width:980px;
+    width:100%;
+    margin:0 auto;
+    padding:1.25rem;
+    border-radius:12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), var(--card-bg));
+    box-shadow: 0 8px 30px rgba(38,10,56,0.06);
+    border: 1px solid rgba(43,10,70,0.04);
+}
+.principal h1{
+    margin:0 0 0.75rem 0;
+    font-size:1.45rem;
+    letter-spacing:0.6px;
+    color: var(--purple-700);
+    background: linear-gradient(90deg, var(--purple-700), var(--lavender-300));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.principal p, .secundario p{ color:var(--muted); line-height:1.5; margin:0.5rem 0 }
+
+.principal img, .secundario img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:8px;
+    margin:0.75rem 0;
+    box-shadow: 0 8px 20px rgba(30,10,50,0.06);
+    border: 1px solid rgba(75,26,107,0.04);
+    /* Limitamos tamaño visual de las imágenes para que no ocupen demasiado espacio */
+    max-height: 320px; /* altura máxima por defecto */
+    object-fit: cover; /* conserva proporciones y recorta si es necesario */
+    transition: transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s ease, filter .28s ease;
+    will-change: transform;
+    transform-origin: center center;
+}
+
+/* Imágenes de decoración: cuadradas manteniendo altura visual */
+.principal img.decor, .secundario img.decor{
+    /* Mantener la altura establecida pero forzar proporción 1:1 */
+    height: 320px;
+    width: 320px;
+    max-width: 100%; /* para que no desborde en pantallas pequeñas */
+    object-fit: cover;
+    display:block;
+    margin:0.75rem auto; /* centrar la decoración */
+}
+
+/* Imágenes de ejemplo: más pequeñas para evitar pixelado */
+.principal img.example, .secundario img.example{
+    max-height: 160px; /* reducción adicional */
+    width: auto;
+    object-fit: contain; /* mostrar la imagen completa */
+    image-rendering: -webkit-optimize-contrast; /* mejora en algunos navegadores */
+    image-rendering: crisp-edges; /* intento de mejora de nitidez */
+    display:block;
+    margin:0.6rem 0;
+}
+
+/* Hover / focus animations: aumentar ligeramente la imagen al pasar el cursor */
+.principal img.decor:hover,
+.secundario img.decor:hover,
+.principal img.decor:focus-visible,
+.secundario img.decor:focus-visible{
+    transform: scale(1.05);
+    box-shadow: 0 18px 40px rgba(38,10,56,0.12);
+}
+
+.principal img.example:hover,
+.secundario img.example:hover,
+.principal img.example:focus-visible,
+.secundario img.example:focus-visible{
+    transform: scale(1.06);
+    box-shadow: 0 14px 34px rgba(38,10,56,0.10);
+}
+
+/* Accesibilidad: respetar la preferencia de reducir movimiento */
+@media (prefers-reduced-motion: reduce){
+    .principal img, .secundario img{
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+.secundario{ background: linear-gradient(180deg, rgba(204,183,255,0.12), rgba(255,214,204,0.06)); }
+
+ul{ padding-left:1.2rem; margin:0.5rem 0; color:var(--muted) }
+li{ margin:0.45rem 0 }
+
+/* Small utility classes */
+.center{ text-align:center }
+
+/* Responsive tweaks */
+@media (min-width:1100px){
+    body{ padding:3rem; }
+    .principal, .secundario{ padding:1.75rem; }
+}
+
+@media (max-width:700px){
+    .header{ flex-direction:column; align-items:flex-start; gap:0.5rem }
+    .header .logo img{ width:48px; height:48px }
+}
+
+/* Ajustes responsive adicionales para imágenes */
+@media (max-width:480px){
+    .principal img, .secundario img{
+        max-height: 220px;
+        border-radius:6px;
+    }
+}
+
+@media (min-width:1400px){
+    .principal img, .secundario img{
+        max-height: 420px; /* en pantallas grandes permitimos algo más de altura */
+    }
+}
+
+/* Accents and interactive elements */
+.cta{
+    display:inline-block;
+    background: linear-gradient(90deg, var(--lavender-300), var(--mint-200));
+    color: var(--purple-900);
+    padding:0.5rem 0.9rem;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:700;
+    box-shadow: 0 8px 20px rgba(77,26,107,0.08);
+}
+.cta:hover{ transform:translateY(-2px); transition:all .18s ease }
+
+/* Footer like small note (if needed) */
+.muted-note{ font-size:0.9rem; color:var(--muted); margin-top:0.5rem }
+
+/* Accessibility: focus states */
+a:focus, .cta:focus{ outline:3px solid rgba(155,120,255,0.26); outline-offset:3px }
+
+/* Small print: make sure images don't overflow */
+img{ max-width:100%; height:auto }
+
+/* End of stylesheet */
